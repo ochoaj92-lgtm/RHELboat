@@ -137,10 +137,14 @@ The image and writable container layer use local disk space. The installation VM
 ```sh
 npm run typecheck
 npm test
+npm run deps:check
+npm run deps:update
 npm run build
 npm run build:linux
 npm run build:win
 ```
+
+`deps:check` audits runtime and dev dependencies without changing files; `deps:update` applies safe in-range/exact-pin updates and `npm audit fix` (never `--force`), then verifies with `typecheck` and `npm test` (pass `-- --dry-run` to preview or `-- --major` to opt into major upgrades).
 
 `build` writes the Electron main process and renderer to `build/`. `build:linux` packages AppImage, DEB, RPM, and tar archives into `dist/`, including the Containerfile for local lab creation. A generated unpacked build can be launched with `./dist/linux-unpacked/rhelboat`.
 

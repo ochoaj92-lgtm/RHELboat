@@ -13,7 +13,7 @@ optdepends=(
     'qemu-img: Qcow2 virtual disk creation and inspection'
     'qemu-ui-gtk: GTK display console for QEMU installation VM'
 )
-makedepends=('npm' 'nodejs>=23')
+makedepends=('npm' 'nodejs>=24')
 
 build() {
     if [ -f "$startdir/package.json" ]; then
