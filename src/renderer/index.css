@@ -802,7 +802,8 @@ h1 {
     color: #9b854f;
 }
 .step-help,
-.workbook-references {
+.workbook-references,
+.transcript-guidance {
     border: 1px solid #e6dfd4;
     border-radius: 6px;
     background: #fbf8f1;
@@ -811,6 +812,49 @@ h1 {
     font-size: 12px;
     line-height: 1.75;
     overflow-wrap: anywhere;
+}
+.guidance-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8c3d43;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.guidance-header svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.transcript-guidance p {
+    color: #5b6472;
+    font-size: 11px;
+    margin: 4px 0 8px;
+}
+.transcript-guidance ul {
+    padding-left: 18px;
+    margin: 0;
+    color: #465060;
+    font-size: 11px;
+    line-height: 1.75;
+}
+.transcript-guidance li {
+    margin-bottom: 5px;
+}
+.guidance-note {
+    border-top: 1px solid #e6dfd4;
+    padding-top: 8px;
+    margin-top: 8px;
+    color: #876336;
+    font-size: 10.5px;
+}
+.transcript-source-note {
+    display: inline-block;
+    margin-top: 4px;
+    color: #66707c;
+    font-size: 10.5px;
 }
 .step-help > strong {
     display: block;
@@ -864,15 +908,26 @@ h1 {
     padding-left: 20px;
 }
 .trainer-shell.dark-theme .step-help,
-.trainer-shell.dark-theme .workbook-references {
+.trainer-shell.dark-theme .workbook-references,
+.trainer-shell.dark-theme .transcript-guidance {
     background: #19212e;
     border-color: #344155;
     color: #cbd5e1;
 }
-.trainer-shell.dark-theme .step-help > strong {
+.trainer-shell.dark-theme .step-help > strong,
+.trainer-shell.dark-theme .guidance-header {
     color: #f2a0a4;
 }
+.trainer-shell.dark-theme .transcript-guidance p,
+.trainer-shell.dark-theme .transcript-guidance ul {
+    color: #cbd5e1;
+}
+.trainer-shell.dark-theme .guidance-note {
+    border-top-color: #344155;
+    color: #e2c08d;
+}
 .trainer-shell.dark-theme .workbook-references article > span,
+.trainer-shell.dark-theme .transcript-source-note,
 .trainer-shell.dark-theme .lab-requirements {
     color: #a9bacb;
 }

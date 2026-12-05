@@ -641,6 +641,23 @@ function resetAllProgress() {
                                     <p>{{ lesson.objective }}</p>
                                 </div>
                             </div>
+                            <section
+                                v-if="lesson.guidance"
+                                class="transcript-guidance"
+                                aria-label="Transcript guidance"
+                            >
+                                <div class="guidance-header">
+                                    <TrainerIcon name="book" />
+                                    <strong>Transcript guidance · {{ lesson.guidance.lectures }}</strong>
+                                </div>
+                                <p>{{ lesson.guidance.summary }}</p>
+                                <ul>
+                                    <li v-for="point in lesson.guidance.keyPoints" :key="point">{{ point }}</li>
+                                </ul>
+                                <p v-if="lesson.guidance.releaseNote" class="guidance-note">
+                                    {{ lesson.guidance.releaseNote }}
+                                </p>
+                            </section>
                             <div v-if="isInstallation" class="vm-notice">
                                 <TrainerIcon name="info" />
                                 <p v-if="!isWindows">
@@ -786,17 +803,27 @@ function resetAllProgress() {
                                 >
                                     <strong>{{ workbooks[reference.workbookId].title }}</strong>
                                     <span
-                                        >{{ workbooks[reference.workbookId].release }} · PDF pages
-                                        {{ reference.pages[0] }}–{{ reference.pages[1] }}</span
+                                        >{{ workbooks[reference.workbookId].release }} ·
+                                        {{
+                                            workbooks[reference.workbookId].unit === "lecture"
+                                                ? reference.pages[0] === reference.pages[1]
+                                                    ? `Lecture ${reference.pages[0]}`
+                                                    : `Lectures ${reference.pages[0]}–${reference.pages[1]}`
+                                                : `PDF pages ${reference.pages[0]}–${reference.pages[1]}`
+                                        }}</span
                                     >
                                     <p>{{ reference.section }}</p>
                                     <button
+                                        v-if="workbooks[reference.workbookId].unit === 'page'"
                                         class="text-button"
                                         :disabled="!api"
                                         @click="openWorkbook(reference.workbookId)"
                                     >
                                         Open local PDF
                                     </button>
+                                    <span v-else class="transcript-source-note"
+                                        >Transcript source · indexed locally via npm run rag:index</span
+                                    >
                                 </article>
                                 <p v-if="!api">Open the desktop app to read a local PDF from training/.</p>
                                 <p v-if="sourceError" role="alert">{{ sourceError }}</p>

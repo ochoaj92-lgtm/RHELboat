@@ -59,6 +59,11 @@ else process.exit(2);
             assert.throws(() => lab.write("x".repeat(16_385)), /16384/);
             assert.deepEqual(supportedCheckIds.sort(), [
                 "archive",
+                "course-disk-find",
+                "course-grep-mastery",
+                "course-ls-dir-pwd",
+                "course-touch-cd-cat",
+                "course-users-umask",
                 "documentation",
                 "edit-files",
                 "environment",

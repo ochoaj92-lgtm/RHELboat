@@ -3,10 +3,10 @@ import test from "node:test";
 import { quizQuestions, questionsFor } from "../src/renderer/data/quiz.ts";
 import { lessons, categories } from "../src/renderer/data/curriculum.ts";
 
-test("every workbook topic has one unambiguous review question", () => {
-    assert.equal(quizQuestions.length, lessons.length);
+test("every workbook and course topic has at least one unambiguous review question", () => {
+    assert.ok(quizQuestions.length >= lessons.length);
     assert.equal(new Set(quizQuestions.map(item => item.id)).size, quizQuestions.length);
-    assert.deepEqual(quizQuestions.map(item => item.lessonId).sort(), lessons.map(item => item.id).sort());
+    assert.deepEqual([...new Set(quizQuestions.map(item => item.lessonId))].sort(), lessons.map(item => item.id).sort());
     for (const question of quizQuestions) {
         assert.ok(question.scenario.length > 15 && question.question.length > 15 && question.explanation.length > 30);
         assert.equal(new Set(question.options).size, 4);
@@ -19,6 +19,7 @@ test("quiz filters honor the exact topic, category and completed topics without 
         questionsFor("current", "lvm", "storage", []).map(item => item.lessonId),
         ["lvm"],
     );
+    assert.ok(questionsFor("current", "course-cockpit", "course-ops-admin", []).length >= 2);
     assert.deepEqual(
         questionsFor("completed", "lvm", "storage", []).map(item => item.lessonId),
         [],
@@ -31,9 +32,7 @@ test("quiz filters honor the exact topic, category and completed topics without 
     );
     for (const category of categories) {
         assert.deepEqual(
-            questionsFor("category", undefined, category.id, [])
-                .map(item => item.lessonId)
-                .sort(),
+            [...new Set(questionsFor("category", undefined, category.id, []).map(item => item.lessonId))].sort(),
             category.lessonIds.toSorted(),
         );
     }

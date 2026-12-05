@@ -1,4 +1,5 @@
 import { lessons } from "./curriculum.ts";
+import { courseQuizQuestions } from "./course-quiz.ts";
 export interface QuizQuestion {
     id: string;
     lessonId: string;
@@ -159,17 +160,19 @@ export const quizQuestions: QuizQuestion[] = [
     {
         id: "shared-directory-review",
         lessonId: "shared-directory",
-        scenario: "New files in a collaboration directory should inherit its group.",
-        question: "Which directory feature provides that inheritance?",
+        scenario:
+            "In the container lab, /root/lab/team belongs to operators and has mode 2770. A trainee creates a new report.txt there with shell redirection and umask 0022. The file belongs to operators but has mode 0644.",
+        question:
+            "Which umask should the trainee use for subsequent regular files to get mode 0660 while preserving their inherited group?",
         options: [
-            "A symbolic link to the directory.",
-            "The setgid bit.",
-            "The sticky bit alone.",
-            "The executable bit on an unrelated file.",
+            "Use umask 0002; leave the directory unchanged.",
+            "Use umask 0007; leave the directory unchanged.",
+            "Use umask 0027; leave the directory unchanged.",
+            "Use umask 0077; leave the directory unchanged.",
         ],
         correctIndex: 1,
         explanation:
-            "Setgid on a directory makes new entries inherit that directory’s owning group; umask separately controls their permission bits.",
+            "The directory’s setgid bit supplies group inheritance. With the usual 0666 request for a new regular file, umask 0007 clears all other-user bits and leaves 0660. Masks 0002, 0027 and 0077 instead yield 0664, 0640 and 0600. The mask controls permissions separately from group ownership.",
     },
     {
         id: "password-policy-review",
@@ -571,6 +574,7 @@ export const quizQuestions: QuizQuestion[] = [
         explanation:
             "Discovery is separate from authorized login and block-device visibility. Formatting does not correct a session authentication mismatch.",
     },
+    ...courseQuizQuestions,
 ];
 export function questionsFor(
     target: QuizTarget,
