@@ -72,11 +72,11 @@ try {
         state = await evaluate(
             `({ platform: window.trainer?.platform, categories: document.querySelectorAll('.path-nav button').length, workbook: typeof window.trainer?.openWorkbook, title: document.title })`,
         );
-        if (state.categories === 10) break;
+        if (state.categories === 14) break;
         await delay(100);
     }
     assert.equal(state.platform, "win32");
-    assert.equal(state.categories, 10);
+    assert.equal(state.categories, 14);
     assert.equal(state.workbook, "function");
     assert.match(state.title, /RHELboat/);
     await evaluate(

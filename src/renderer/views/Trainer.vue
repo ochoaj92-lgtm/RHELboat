@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import { Terminal } from "xterm";
-import "xterm/css/xterm.css";
+import { Terminal } from "@xterm/xterm";
+import "@xterm/xterm/css/xterm.css";
 import TrainerIcon from "../components/TrainerIcon.vue";
 import InstallationLab from "../components/InstallationLab.vue";
 import RapidQuiz from "../components/RapidQuiz.vue";
