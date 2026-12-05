@@ -11,6 +11,7 @@ test("workbook requests only resolve registered local regular files", async () =
     try {
         await assert.rejects(workbookPath(directory, "../other.pdf"), /Unknown workbook/);
         await assert.rejects(workbookPath(directory, "toString"), /Unknown workbook/);
+        await assert.rejects(workbookPath(directory, "course9"), /transcripts rather than a PDF/);
         await assert.rejects(workbookPath(directory, "system1"), /local copy/);
         const expected = join(directory, workbooks.system1.filename);
         await writeFile(expected, "%PDF-1.4 fixture");

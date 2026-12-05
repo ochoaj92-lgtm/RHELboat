@@ -16,3 +16,6 @@ temp
 guest_server/dist/
 # Personal source workbooks stay local; the app ships original lesson adaptations.
 /training/*.pdf
+/training/*.zip
+# Local extracted workbook text, retrieval index and unreviewed question drafts.
+/training/.rag/

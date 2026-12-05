@@ -158,6 +158,8 @@ The live test refuses to run if `rhelboat-lab` already exists. It removes only i
 
 ## Contributing
 
+Question authors can use the [local workbook RAG workflow](docs/RAG.md) to retrieve page-cited evidence and draft improved lab review questions. Start with `npm run rag:index`, then `npm run rag:draft -- shared-directory`. The index and drafts stay local; generated questions require review before entering the app.
+
 Improvements to explanations, accessibility, lab checks, and workbook topic coverage are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report application issues in the [RHELboat issue tracker](https://github.com/ochoaj92-lgtm/RHELboat/issues); see [SECURITY.md](SECURITY.md) for security reports.
 
 Brand sources, icon exports, and artwork conventions are documented in [docs/BRANDING.md](docs/BRANDING.md). Repository About text and social-preview settings are listed in [.github/PROJECT.md](.github/PROJECT.md).

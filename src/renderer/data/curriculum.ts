@@ -1,7 +1,14 @@
 import { workbooks } from "../../main/workbook-catalog.ts";
 import type { WorkbookId } from "../../main/workbook-catalog.ts";
+import { courseCategoryDefinitions, courseLessons } from "./course-modules.ts";
 export { workbooks };
 export type LabEnvironment = "container" | "vm" | "multi-node";
+export interface TranscriptGuidance {
+    lectures: string;
+    summary: string;
+    keyPoints: string[];
+    releaseNote?: string;
+}
 export interface WorkbookReference {
     workbookId: WorkbookId;
     section: string;
@@ -27,6 +34,7 @@ export interface Lesson {
     steps: LessonStep[];
     checkId?: string;
     success: string;
+    guidance?: TranscriptGuidance;
     references: WorkbookReference[];
 }
 export interface TrainingCategory {
@@ -2540,6 +2548,7 @@ export const lessons: Lesson[] = [
         success:
             "Self-review: you explained each stage and verified the intended session and LUN without modifying unrelated storage.",
     },
+    ...courseLessons,
 ];
 
 const categoryDefinitions = [
@@ -2623,6 +2632,7 @@ const categoryDefinitions = [
         description: "Gather evidence, form a hypothesis and verify a focused correction.",
         icon: "search",
     },
+    ...courseCategoryDefinitions,
 ];
 export const categories: TrainingCategory[] = categoryDefinitions.map(category => ({
     ...category,

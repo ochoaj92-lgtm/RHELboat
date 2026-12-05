@@ -23,11 +23,16 @@ const checkedIds = [
     "processes",
     "scripting",
     "shell-loops",
+    "course-users-umask",
+    "course-ls-dir-pwd",
+    "course-touch-cd-cat",
+    "course-disk-find",
+    "course-grep-mastery",
 ];
 
 test("topic catalog has reachable lessons, valid workbook references and contextual help", () => {
-    assert.equal(categories.length, 10);
-    assert.equal(lessons.length, 40);
+    assert.equal(categories.length, 14);
+    assert.equal(lessons.length, 56);
     assert.equal(new Set(categories.map(item => item.id)).size, categories.length);
     assert.equal(new Set(lessons.map(item => item.id)).size, lessons.length);
     assert.deepEqual(new Set(lessons.map(item => item.categoryId)), new Set(categories.map(item => item.id)));
@@ -74,6 +79,16 @@ test("topic catalog has reachable lessons, valid workbook references and context
         }
     }
     assert.deepEqual([...referencedBooks].sort(), Object.keys(workbooks).sort());
+    const coveredLectures = new Set<number>();
+    for (const lesson of lessons.filter(item => item.id.startsWith("course-"))) {
+        assert.ok(lesson.guidance, `${lesson.id}: course module must include transcript guidance`);
+        assert.ok(lesson.guidance.lectures.length > 5 && lesson.guidance.summary.length > 30);
+        assert.ok(lesson.guidance.keyPoints.length >= 2);
+        for (const ref of lesson.references.filter(r => r.workbookId === "course9")) {
+            for (let n = ref.pages[0]; n <= ref.pages[1]; n++) coveredLectures.add(n);
+        }
+    }
+    assert.equal(coveredLectures.size, workbooks.course9.pageCount);
     assert.deepEqual(
         lessons
             .filter(item => item.checkId)
@@ -118,6 +133,10 @@ test(
                 "permissions",
                 "scripting",
                 "shell-loops",
+                "course-ls-dir-pwd",
+                "course-touch-cd-cat",
+                "course-disk-find",
+                "course-grep-mastery",
             ];
             for (const id of fileLabs)
                 for (const step of lessons.find(item => item.id === id)!.steps) {
@@ -140,6 +159,41 @@ test(
                 spawnSync(join(directory, "hello.sh"), [], { encoding: "utf8" }).stdout,
                 "hello enterprise linux\n",
             );
+            assert.equal(
+                readFileSync(join(directory, "pwd-paths.txt"), "utf8"),
+                `${directory}/nav-link\n${directory}/nav-demo\n`,
+            );
+            assert.equal(
+                spawnSync(join(directory, "check-pwd.sh"), [], {
+                    cwd: join(directory, "nav-demo"),
+                    encoding: "utf8",
+                }).stdout,
+                "in target directory\n",
+            );
+            assert.equal(
+                statSync(join(directory, "stamp-ref.txt")).mtimeMs,
+                statSync(join(directory, "stamp-copy.txt")).mtimeMs,
+            );
+            assert.equal(readFileSync(join(directory, "space dir", "inside.txt"), "utf8"), "stacked\n");
+            assert.equal(
+                readFileSync(join(directory, "combined-sorted.txt"), "utf8").replaceAll(/[ \t]/g, ""),
+                "1alpha\n2beta\n3gamma\n",
+            );
+            assert.equal(readFileSync(join(directory, "empty-files.txt"), "utf8"), `${directory}/find-course/empty.dat\n`);
+            assert.equal(
+                readFileSync(join(directory, "txt-files.txt"), "utf8"),
+                `${directory}/find-course/Notes.TXT\n${directory}/find-course/guide.txt\n`,
+            );
+            assert.equal(readFileSync(join(directory, "exec-files.txt"), "utf8"), `${directory}/find-course/script.sh\n`);
+            assert.equal(
+                readFileSync(join(directory, "grep-word.txt"), "utf8"),
+                "status is alpha\nmode IS beta\n",
+            );
+            assert.equal(
+                readFileSync(join(directory, "grep-files.txt"), "utf8"),
+                `${directory}/grep-demo.txt\n${directory}/grep-extra.txt\n`,
+            );
+            assert.match(readFileSync(join(directory, "grep-offset.txt"), "utf8"), /^5:\d+:delta active\n$/);
         } finally {
             rmSync(directory, { recursive: true, force: true });
         }
